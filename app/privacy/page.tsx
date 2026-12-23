@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             Requests are stored so the team can respond. They are not sold. To ask for a correction or deletion, email {email} and include the request reference if you have one.
           </p>
           <p>
-            Analytics, if enabled on this site, loads only after you allow it. Declining analytics does not block the form or WhatsApp.
+            This site uses analytics and the Meta Pixel to measure page visits and enquiry actions.
           </p>
         </div>
       </article>

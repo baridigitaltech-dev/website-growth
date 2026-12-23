@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { readSearchAttribution } from "./attribution";
-import { calendlyStrategyCallUrl, publishedGa4MeasurementId, publishedWhatsAppE164, resolveGa4Id, resolveSiteUrl, resolveWhatsAppNumber, strategyCallHref } from "./site";
+import { calendlyStrategyCallUrl, publishedGa4MeasurementId, publishedMetaPixelId, publishedWhatsAppE164, resolveGa4Id, resolveMetaPixelId, resolveSiteUrl, resolveWhatsAppNumber, strategyCallHref } from "./site";
 import { canTrackBookingConfirmed } from "./tracking";
 import { buildWhatsAppUrl } from "./whatsapp";
 
@@ -35,6 +35,13 @@ describe("WhatsApp configuration", () => {
     assert.equal(resolveGa4Id(""), "G-0YDQNQ3LS9");
     assert.equal(resolveGa4Id("G-TEST1234"), "G-TEST1234");
     assert.equal(resolveGa4Id("not-an-id"), publishedGa4MeasurementId);
+  });
+
+  it("tags the site with the supplied Meta Pixel ID", () => {
+    assert.equal(resolveMetaPixelId(undefined), publishedMetaPixelId);
+    assert.equal(resolveMetaPixelId(""), "2242186796673528");
+    assert.equal(resolveMetaPixelId("1234567890"), "1234567890");
+    assert.equal(resolveMetaPixelId("not-a-pixel"), publishedMetaPixelId);
   });
 
   it("does not invent a production canonical URL", () => {

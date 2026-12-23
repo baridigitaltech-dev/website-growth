@@ -89,7 +89,7 @@ export const websiteGrowth: FunnelConfig = {
       },
       {
         title: "Relevant tracking",
-        body: "Analytics can be connected when you have an account and consent in place. Events cover page views and enquiries. They do not invent results.",
+        body: "Analytics can be connected when you have an account. Events cover page views and enquiries. They do not invent results.",
       },
     ],
   },
